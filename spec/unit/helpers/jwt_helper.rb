@@ -21,7 +21,7 @@ module JWTHelper
       aud: "test-adminsdk-project",
       sub: "12345",
       iat: now,
-      exp: now + 15.minutes
+      exp: now + 15.minutes.to_i
     }.merge(payload).compact
     headers = {kid: kid}.compact
     JWT.encode(payload, key, algorithm, headers)
